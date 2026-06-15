@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 文案生成 · 使用说明书（1.0）｜宋城景区智能管理系统</title>
+<style>
+  :root{
+    --green:#18a05c; --green-d:#13854c; --green-l:#e9f6ef; --green-l2:#f3faf6;
+    --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f8f7; --card:#ffffff;
+    --warn:#b45309; --warn-bg:#fff7ed; --blue:#2563eb; --blue-bg:#eff6ff;
+    --radius:14px; --shadow:0 1px 3px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.05);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    line-height:1.7;font-size:16px;-webkit-font-smoothing:antialiased}
+  a{color:var(--green-d);text-decoration:none}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+
+  /* ---------- Header ---------- */
+  .hero{background:linear-gradient(135deg,#16a05c 0%,#0f7a45 100%);color:#fff;padding:54px 0 60px}
+  .hero .wrap{position:relative}
+  .hero .kicker{font-size:13px;letter-spacing:2px;opacity:.85;text-transform:uppercase}
+  .hero h1{font-size:34px;margin:10px 0 8px;font-weight:800;letter-spacing:.5px}
+  .hero p{margin:0;font-size:17px;opacity:.95;max-width:640px}
+  .hero .meta{margin-top:22px;display:flex;gap:10px;flex-wrap:wrap}
+  .pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.25);padding:6px 12px;border-radius:999px;font-size:13px}
+
+  /* ---------- Sticky nav ---------- */
+  nav.toc{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.toc .wrap{display:flex;gap:4px;overflow-x:auto;padding:10px 20px}
+  nav.toc a{white-space:nowrap;padding:7px 13px;border-radius:999px;font-size:14px;color:var(--muted);font-weight:600}
+  nav.toc a:hover{background:var(--green-l);color:var(--green-d)}
+
+  /* ---------- Sections ---------- */
+  section{padding:40px 0 6px}
+  .seclabel{display:inline-block;background:var(--green-l);color:var(--green-d);
+    font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  h2{font-size:26px;margin:0 0 6px;font-weight:800}
+  h3{font-size:19px;margin:26px 0 8px;font-weight:700}
+  .lead{color:var(--muted);margin:0 0 18px;font-size:16px}
+  p{margin:10px 0}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    box-shadow:var(--shadow);padding:22px 24px;margin:16px 0}
+
+  /* ---------- Flow diagram ---------- */
+  .flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
+  .flow .node{flex:1;min-width:150px;background:var(--green-l2);border:1px solid var(--line);
+    border-radius:12px;padding:14px 14px;text-align:center;position:relative}
+  .flow .node .n{display:inline-block;background:var(--green);color:#fff;width:24px;height:24px;
+    line-height:24px;border-radius:50%;font-size:13px;font-weight:700;margin-bottom:6px}
+  .flow .node b{display:block;font-size:15px}
+  .flow .node span{font-size:12.5px;color:var(--muted)}
+  .flow .arrow{display:flex;align-items:center;justify-content:center;color:var(--green);
+    font-size:22px;padding:0 6px}
+  @media(max-width:680px){.flow{flex-direction:column}.flow .arrow{transform:rotate(90deg);padding:4px 0}}
+
+  /* ---------- Directory / contents ---------- */
+  .outline{display:flex;flex-direction:column;gap:8px;margin:14px 0}
+  .orow{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:13px 16px;box-shadow:var(--shadow);transition:.15s}
+  .orow:hover{border-color:var(--green);background:var(--green-l2)}
+  .oi{flex:none;width:34px;height:34px;border-radius:9px;background:var(--green-l);color:var(--green-d);
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+  .orow:hover .oi{background:var(--green);color:#fff}
+  .ot{display:flex;flex-direction:column;line-height:1.45}
+  .ot b{font-size:16px;color:#111}
+  .ot span{font-size:13px;color:var(--muted)}
+
+  /* ---------- Feedback ---------- */
+  .fbbtn{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:16px;
+    padding:12px 28px;border-radius:10px;box-shadow:0 2px 8px rgba(24,160,92,.35)}
+  .fbbtn:hover{background:var(--green-d);color:#fff}
+
+  /* ---------- Steps ---------- */
+  .step{display:flex;gap:16px;margin:18px 0}
+  .step .num{flex:none;width:34px;height:34px;border-radius:10px;background:var(--green);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;box-shadow:0 2px 6px rgba(24,160,92,.35)}
+  .step .body{flex:1;padding-top:2px}
+  .step .body b{font-size:16.5px}
+  .step .body p{margin:4px 0 0;color:#374151}
+
+  /* ---------- Mock app UI ---------- */
+  .mock{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;
+    box-shadow:var(--shadow);background:#fff;position:relative}
+  .mock .topbar{display:flex;align-items:center;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line);
+    background:#fff;font-size:13px}
+  .mock .logo{font-weight:800;color:#111}
+  .mock .crumb{color:var(--muted);font-size:12.5px}
+  .mock .crumb b{color:#111}
+  .mock .topbar .right{margin-left:auto;color:var(--muted);display:flex;align-items:center;gap:8px}
+  .mock .tabs{display:flex;gap:18px;padding:8px 14px;border-bottom:1px solid var(--line);font-size:13.5px;align-items:center}
+  .mock .tabs .t{color:var(--muted);padding-bottom:4px;cursor:default}
+  .mock .tabs .t.on{color:var(--green-d);font-weight:700;border-bottom:2px solid var(--green)}
+  .mock .tabs .newbtn{margin-left:auto;background:var(--green);color:#fff;padding:6px 12px;border-radius:8px;font-size:12.5px;font-weight:600}
+  .mock .pane{padding:16px;background:#fafbfa}
+  .mock h5{margin:0 0 8px;font-size:15px}
+  .mock .hint{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{padding:5px 12px;border-radius:999px;font-size:13px;border:1px solid var(--line);background:#fff;color:#374151}
+  .chip.c-green{background:#e8f5ec;color:#2e7d32;border-color:#cce9d4}
+  .chip.c-blue{background:#e7f0fd;color:#1565c0;border-color:#cfe1fb}
+  .chip.c-orange{background:#fdeede;color:#c65a02;border-color:#f6dcbc}
+  .chip.c-pink{background:#fce6ef;color:#bd2d6d;border-color:#f6cadd}
+  .chip.c-indigo{background:#e9eafb;color:#3a45ad;border-color:#d4d7f5}
+  .chip.c-gray{background:#eef1f3;color:#52616b;border-color:#dde3e7}
+  .chip.sel{outline:2px solid var(--green);outline-offset:1px;background:#e8f5ec;color:#2e7d32;border-color:transparent}
+
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .seg span{padding:5px 13px;font-size:13px;color:#374151;border-right:1px solid var(--line)}
+  .seg span:last-child{border-right:0}
+  .seg span.on{background:#e8f5ec;color:var(--green-d);font-weight:700}
+  .label{font-size:13px;color:var(--muted);min-width:48px}
+
+  .accord{border:1px solid var(--line);border-radius:8px;background:#fff;padding:10px 12px;margin:6px 0;font-size:13.5px;color:#374151;display:flex;align-items:center;gap:8px}
+  .accord .tri{color:var(--muted);font-size:11px}
+  .btnbar{display:flex;gap:10px;justify-content:flex-end;border-top:1px solid var(--line);margin-top:12px;padding-top:12px}
+  .btn{padding:7px 16px;border-radius:8px;font-size:13.5px;font-weight:600}
+  .btn.ghost{border:1px solid var(--line);background:#fff;color:#374151}
+  .btn.primary{background:var(--green);color:#fff}
+
+  .imggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(max-width:560px){.imggrid{grid-template-columns:repeat(2,1fr)}}
+  .imgtile{aspect-ratio:1/1.15;border-radius:8px;position:relative;color:#fff;font-size:11px;
+    display:flex;align-items:flex-start;justify-content:space-between;padding:6px;overflow:hidden}
+  .imgtile .tag{background:rgba(0,0,0,.45);padding:2px 6px;border-radius:5px;font-size:10px}
+  .imgtile .idx{background:rgba(0,0,0,.45);width:18px;height:18px;border-radius:5px;display:flex;align-items:center;justify-content:center}
+  .g1{background:linear-gradient(135deg,#b91c1c,#7f1d1d)} .g2{background:linear-gradient(135deg,#be123c,#881337)}
+  .g3{background:linear-gradient(135deg,#9d6b53,#6d4b3a)} .g4{background:linear-gradient(135deg,#16794a,#0f5132)}
+  .g5{background:linear-gradient(135deg,#b45309,#7c2d12)} .g6{background:linear-gradient(135deg,#3f6212,#1a2e05)}
+  .g7{background:linear-gradient(135deg,#a16207,#713f12)} .g8{background:linear-gradient(135deg,#1f2937,#0b0f17)}
+
+  .titleopt{background:#fff;border:1px solid var(--line);border-radius:8px;padding:9px 12px;margin:6px 0;font-size:13.5px;color:#374151}
+  .titleopt.sel{border-color:var(--green);background:#f0faf4;color:var(--green-d);font-weight:600}
+  .post{background:#fff;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;color:#374151;line-height:1.85}
+  .post .em{font-weight:700;color:#111}
+
+  /* callout badge over mock */
+  .cap{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 5px;
+    background:var(--green);color:#fff;border-radius:6px;font-size:12px;font-weight:800;
+    vertical-align:middle;margin:0 2px;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+
+  /* tables */
+  table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{background:var(--green-l2);color:#374151;font-weight:700;font-size:13px}
+  td .chip{font-size:12px;padding:3px 9px}
+
+  /* callout boxes */
+  .note{border-left:4px solid var(--green);background:var(--green-l2);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+  .note.warn{border-color:#f59e0b;background:var(--warn-bg)}
+  .note.info{border-color:var(--blue);background:var(--blue-bg)}
+  .note b{color:#111}
+  .note p{margin:4px 0}
+
+  .faq{border:1px solid var(--line);border-radius:12px;background:#fff;margin:10px 0;overflow:hidden}
+  .faq summary{cursor:pointer;padding:14px 18px;font-weight:700;list-style:none;display:flex;align-items:center;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::before{content:"Q";background:var(--green);color:#fff;width:22px;height:22px;border-radius:6px;
+    display:inline-flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+  .faq[open] summary{border-bottom:1px solid var(--line)}
+  .faq .a{padding:12px 18px 16px 50px;color:#374151;font-size:14.5px}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:680px){.grid2{grid-template-columns:1fr}}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+  .mini h4{margin:0 0 4px;font-size:16px}
+  .mini p{margin:0;color:var(--muted);font-size:14px}
+  .badge-soon{display:inline-block;font-size:11px;background:#eef1f3;color:#52616b;border:1px solid #dde3e7;
+    border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+  .badge-live{display:inline-block;font-size:11px;background:#e8f5ec;color:#2e7d32;border:1px solid #cce9d4;
+    border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:middle}
+
+  footer{margin-top:40px;background:#0f1c16;color:#cbd5cf;padding:30px 0 40px;font-size:14px}
+  footer b{color:#fff}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  hr.soft{border:0;border-top:1px solid var(--line);margin:30px 0}
+  .kbd{font-family:ui-monospace,Menlo,Consolas,monospace;background:#f1f3f2;border:1px solid var(--line);
+    border-radius:6px;padding:1px 7px;font-size:13px}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">宋城景区智能管理系统 · 营销管理</div>
+    <h1>AI 文案生成 · 使用说明书</h1>
+    <p>面向一线使用者的手把手操作指南。跟着本说明走，从「配置一篇」到「生成入库」，10 分钟即可上手产出一篇小红书风格文案。</p>
+    <div class="meta">
+      <span class="pill">📦 版本 1.0</span>
+      <span class="pill">🟢 当前可用：基础配置 · 文案生成（配置 / 生成）</span>
+      <span class="pill">🧭 入口：营销管理 → AI 文案生成</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc">
+  <div class="wrap">
+    <a href="#overview">总览</a>
+    <a href="#entry">一、进入入口</a>
+    <a href="#base">二、基础配置</a>
+    <a href="#config">三、配置一篇</a>
+    <a href="#generate">四、生成与入库</a>
+    <a href="#myconfig">配置与历史</a>
+    <a href="#faq">常见问题</a>
+    <a href="#feedback">意见反馈</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <!-- ============ 总览 ============ -->
+  <section id="overview">
+    <span class="seclabel">总览</span>
+    <h2>这套工具是做什么的？</h2>
+    <p class="lead">一句话：选好「给谁看 + 写什么 + 什么风格」，AI 自动帮你写出一篇带标题、正文、配图和封面的小红书风格文案，确认后存进文库。</p>
+
+    <h3>阅读目录</h3>
+    <div class="outline">
+      <a class="orow" href="#entry"><span class="oi">一</span><span class="ot"><b>进入入口</b><span>营销管理 → AI 文案生成</span></span></a>
+      <a class="orow" href="#base"><span class="oi">二</span><span class="ot"><b>基础配置（底座）</b><span>母稿 · 客群 · 选题库 · 对标例文 · 图片</span></span></a>
+      <a class="orow" href="#config"><span class="oi">三</span><span class="ot"><b>配置一篇文案</b><span>选客群 · 选选题 · 写作风格 · AI 提示词</span></span></a>
+      <a class="orow" href="#generate"><span class="oi">四</span><span class="ot"><b>生成与入库</b><span>正文配图 · 主标题 · 文案 · 封面 → 确定入库</span></span></a>
+    </div>
+    <div class="note info">
+      <p><b>配置可保存、可复用，方便经常出稿的业务员。</b>生成一篇后，把这次的「客群＋选题＋写作风格」存为「我的配置」；下次生成时一键<b>带入</b>，只改其中一部分（比如换个选题、调一下口吻），就能快速产出同一主题的多个文案<b>变体</b>，省去每次从头配置的时间。</p>
+    </div>
+
+    <h3>三大模块的当前状态</h3>
+    <div class="grid2">
+      <div class="mini"><h4>基础配置 <span class="badge-live">可用</span></h4><p>底座数据：母稿、客群、选题库、对标例文、图片库。</p></div>
+      <div class="mini"><h4>文案生成 <span class="badge-live">可用</span></h4><p>含「配置」与「生成」两个步骤，是日常核心功能。</p></div>
+      <div class="mini"><h4>我的文库 <span class="badge-soon">建设中</span></h4><p>营销文案与素材文档管理，功能开发中。</p></div>
+      <div class="mini"><h4>分发台 <span class="badge-soon">建设中</span></h4><p>营销内容多渠道分发管理，功能开发中。</p></div>
+    </div>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ 入口 ============ -->
+  <section id="entry">
+    <span class="seclabel">第一步</span>
+    <h2>一、找到入口</h2>
+    <p class="lead">登录系统后，从首页进入 <b>营销管理 → AI 文案生成</b>，默认会停在「文案生成 · 配置」页面。</p>
+
+    <div class="step">
+      <div class="num">1</div>
+      <div class="body"><b>首页点「营销管理」</b><p>首页有营销管理、运营管理、演出质量、艺术创作、会员与消费五个模块，点第一个「营销管理」。</p></div>
+    </div>
+    <div class="step">
+      <div class="num">2</div>
+      <div class="body"><b>点「AI 文案生成」</b><p>进入后选择「AI 文案生成」（一站式 AI 文案生成、分发与文库管理）。</p></div>
+    </div>
+    <div class="step">
+      <div class="num">3</div>
+      <div class="body"><b>到达工作台</b><p>顶部出现四个标签：<b>分发台 · 我的文库 · 文案生成 · 基础配置</b>。右上角「+ 新建生成」可随时开始一篇新文案。</p></div>
+    </div>
+
+    <div class="mock">
+      <div class="topbar"><span class="logo">宋城景区智能管理系统</span>
+        <span class="crumb">营销管理 / AI 文案生成 / <b>文案生成</b> / 配置</span>
+        <span class="right">杭州宋城 ▾　中文 ▾　👤 管理员</span></div>
+      <div class="tabs"><span class="t">分发台</span><span class="t">我的文库</span><span class="t on">文案生成</span><span class="t">基础配置</span>
+        <span class="newbtn">＋ 新建生成</span></div>
+      <div class="pane" style="color:var(--muted);font-size:13px">顶部四个标签即四大模块。本说明覆盖 <b style="color:#111">文案生成</b> 与 <b style="color:#111">基础配置</b>。</div>
+    </div>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ 基础配置 ============ -->
+  <section id="base">
+    <span class="seclabel">模块一 · 底座</span>
+    <h2>二、基础配置（每次生成自动带上）</h2>
+    <p class="lead">点顶部「基础配置」。这里是 AI 写作的「素材库 + 知识库」，共五个子页。<b>一般由管理员维护，使用者了解即可。</b></p>
+
+    <div class="mock">
+      <div class="topbar"><span class="logo">宋城景区智能管理系统</span>
+        <span class="crumb">营销管理 / AI 文案生成 / <b>基础配置</b> / 母稿</span></div>
+      <div class="tabs"><span class="t">分发台</span><span class="t">我的文库</span><span class="t">文案生成</span><span class="t on">基础配置</span></div>
+      <div class="pane">
+        <h5>基础配置</h5><p class="hint">生成前要维护好的底座，每次生成自动带上。</p>
+        <div class="chips">
+          <span class="chip sel">母稿</span><span class="chip">客群管理</span><span class="chip">选题库</span>
+          <span class="chip">对标例文管理</span><span class="chip">图片管理</span>
+        </div>
+      </div>
+    </div>
+
+    <h3>五个子页分别管什么</h3>
+    <table>
+      <tr><th>子页</th><th>作用</th><th>常用操作</th></tr>
+      <tr><td><b>母稿</b></td><td>景区的权威介绍文档（如《杭州宋城景区常规信息.docx》），解析成多个「板块」（景区常规信息、各演出介绍等），是 AI 写作的事实依据。</td><td>替换文档、新增板块、编辑板块、下载样例模板</td></tr>
+      <tr><td><b>客群管理</b></td><td>维护目标人群（共 6 个客群）。可为某客群绑定专属「人群图文件夹」，否则走通用图片池。</td><td>新增客群、编辑、删除</td></tr>
+      <tr><td><b>选题库</b></td><td>维护可选的选题大类与子选题（季节性活动、常规活动、热门活动、室内演出、景区体验项目…）。生成时就从这里挑选题。</td><td>新建大类、编辑、删除</td></tr>
+      <tr><td><b>对标例文管理</b></td><td>按客群存放优秀范文（"对标例文"）。写作时可引用，让 AI 模仿语感。</td><td>新增对标例文、编辑、删除</td></tr>
+      <tr><td><b>图片管理</b></td><td>配图与封面的图库，分「封面 / 客群 / 活动」等文件夹。生成时的配图都来自这里。</td><td>上传图片、上传整个文件夹、删除</td></tr>
+    </table>
+
+    <div class="note"><p>💡 <b>记住这条对应关系：</b>客群管理 → 决定「给谁看」；选题库 → 决定「写什么」；对标例文 + 母稿 → 决定「怎么写、写得准」；图片管理 → 决定「配什么图」。</p></div>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ 配置一篇 ============ -->
+  <section id="config">
+    <span class="seclabel">模块二 · 核心日常</span>
+    <h2>三、配置一篇文案</h2>
+    <p class="lead">进入「文案生成 · 配置」。左侧目录有四块：<b>客群信息 · 选题库 · 写作风格 · AI 提示词</b>。从上往下填，最后点「生成文案」。</p>
+
+    <!-- big mock of config page -->
+    <div class="mock">
+      <div class="topbar"><span class="logo">宋城景区智能管理系统</span>
+        <span class="crumb">营销管理 / AI 文案生成 / 文案生成 / <b>配置</b></span></div>
+      <div class="tabs"><span class="t">分发台</span><span class="t">我的文库</span><span class="t on">文案生成</span><span class="t">基础配置</span>
+        <span class="newbtn">＋ 新建生成</span></div>
+      <div class="pane">
+        <h5><span class="cap">1</span> 客群信息</h5>
+        <div class="chips" style="margin-bottom:14px">
+          <span class="chip c-green sel">亲子家庭</span><span class="chip c-blue">大学生</span><span class="chip c-orange">情侣</span>
+          <span class="chip c-pink">汉服爱好者</span><span class="chip c-indigo">活力熟龄（自主出行）</span><span class="chip c-gray">高龄银发（子女陪同）</span>
+        </div>
+        <h5><span class="cap">2</span> 选题库</h5>
+        <p class="hint">各层级选题均支持多选；选中一级选题后可继续选择其子选题。</p>
+        <div class="accord"><span class="tri">▼</span> 季节性活动　<span style="color:var(--green-d);font-size:12px">已选 1 项</span></div>
+        <div style="padding:4px 0 4px 18px">
+          <span class="chip sel" style="font-size:12.5px">✓ 我回大宋</span>
+          <div style="margin-top:8px;font-size:12px;color:var(--muted)">子选题：
+            <span class="chip" style="font-size:12px">市井线</span>
+            <span class="chip" style="font-size:12px">异域线</span>
+            <span class="chip" style="font-size:12px">皇宫线</span>
+            <span class="chip" style="font-size:12px">…</span>
+          </div>
+        </div>
+        <div class="accord"><span class="tri">▶</span> 常规活动</div>
+        <div class="accord"><span class="tri">▶</span> 热门活动 · 室内演出 · 景区体验项目…</div>
+        <div class="btnbar"><span class="btn ghost">保存配置</span><span class="btn primary">生成文案 <span class="cap" style="background:#0e6e40">5</span></span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-top:-4px">右侧还有「我的配置」（保存好的配置可一键<b>带入</b>）和「我的生成历史」。详见下方<a href="#myconfig">配置与历史</a>。</p>
+
+    <h3>手把手步骤</h3>
+    <div class="step"><div class="num">1</div><div class="body"><b>选客群信息</b><p>点一个目标人群标签（如「亲子家庭」）。这决定文案的语气和卖点方向。</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><b>选选题</b><p>展开一个大类（如「季节性活动」），勾选一级选题（如「我回大宋」）；选中后下方会出现子选题（市井线 / 异域线 / 皇宫线…），可再多选。支持顶部搜索框按关键词找选题。</p></div></div>
+    <div class="step"><div class="num">3</div><div class="body"><b>设置写作风格</b><p>见下方「写作风格详解」。控制体裁、视角、例文、口吻。</p></div></div>
+    <div class="step"><div class="num">4</div><div class="body"><b>检查 AI 提示词（可选）</b><p>选好客群和选题后，AI 提示词会<b>自动生成</b>。一般无需改动；进阶用户可点「编辑提示词」微调，或「重新加载提示词」恢复默认。</p></div></div>
+    <div class="step"><div class="num">5</div><div class="body"><b>点「生成文案」</b><p>右下角绿色按钮。点击后进入「生成」页，AI 开始产出（按钮显示 Loading，稍候十几秒）。如需以后复用这套设置，可先点「保存配置」。</p></div></div>
+
+    <h3>写作风格详解</h3>
+    <div class="mock">
+      <div class="pane">
+        <h5>写作风格</h5>
+        <div class="row"><span class="label">体裁</span>
+          <span class="seg"><span class="on">玩法攻略</span><span>测评</span><span>种草</span><span>故事/vlog</span></span>
+          <span style="font-size:12px;color:var(--muted)">单选 · 决定文章结构骨架</span>
+        </div>
+        <div class="row"><span class="label">视角</span>
+          <span class="seg"><span class="on">第一人称</span><span>第二人称</span><span>第三人称</span></span>
+        </div>
+        <div class="row"><span class="label">例文</span>
+          <span style="font-size:12.5px;color:var(--muted)">多选 · 可留空 · 支持搜索筛选（来自「对标例文」，需先选客群）</span>
+        </div>
+        <div class="row"><span class="label">口吻</span>
+          <span style="font-size:12px;color:var(--muted)">情绪：</span><span class="seg"><span>低</span><span>中</span><span>高</span></span>
+          <span style="font-size:12px;color:var(--muted)">Emoji：</span><span class="seg"><span>无</span><span class="on">中</span><span>多</span></span>
+        </div>
+      </div>
+    </div>
+    <table>
+      <tr><th>项目</th><th>含义</th><th>怎么选</th></tr>
+      <tr><td>体裁（单选）</td><td>决定文章骨架</td><td>攻略类选「玩法攻略」；体验测评选「测评」；偏推荐选「种草」；故事化选「故事/vlog」</td></tr>
+      <tr><td>视角</td><td>叙述人称</td><td>小红书种草常用「第一人称」更亲切</td></tr>
+      <tr><td>例文（多选）</td><td>让 AI 模仿语感</td><td>可留空；选了客群后可挑同客群范文</td></tr>
+      <tr><td>口吻 · 情绪</td><td>情绪强度</td><td>低 / 中 / 高，按需自由选择，无固定推荐</td></tr>
+      <tr><td>口吻 · Emoji</td><td>表情密度</td><td>小红书风格建议「中」或「多」</td></tr>
+    </table>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ 生成 ============ -->
+  <section id="generate">
+    <span class="seclabel">模块三 · 核心日常</span>
+    <h2>四、生成、调整与入库</h2>
+    <p class="lead">点「生成文案」后进入「生成」页。左侧目录变为：<b>正文配图 · 主标题 · 文案 · 封面</b>。从上到下确认每一块，最后点「确定入库」。</p>
+
+    <!-- 正文配图 -->
+    <h3><span class="cap">A</span> 正文配图</h3>
+    <p>从图片库挑选正文配图，<b>支持多选</b>。点右上「推荐配图」可让系统按客群/活动自动推荐。每张图下方有 <span class="kbd">‹ ›</span> 可换图、🗑 可移除。图片标签：封面 / 客群 / 活动。</p>
+    <div class="mock"><div class="pane">
+      <h5>正文配图 <span style="font-size:12px;color:var(--muted)">从图片库选择正文配图，支持多选</span></h5>
+      <div class="imggrid">
+        <div class="imgtile g1"><span class="idx">1</span><span class="tag">封面</span></div>
+        <div class="imgtile g2"><span class="idx">2</span><span class="tag">客群</span></div>
+        <div class="imgtile g3"><span class="idx">3</span><span class="tag">客群</span></div>
+        <div class="imgtile g4"><span class="idx">4</span><span class="tag">客群</span></div>
+        <div class="imgtile g5"><span class="idx">5</span><span class="tag">活动</span></div>
+        <div class="imgtile g6"><span class="idx">6</span><span class="tag">活动</span></div>
+        <div class="imgtile g7"><span class="idx">7</span><span class="tag">活动</span></div>
+        <div class="imgtile g8"><span class="idx">8</span><span class="tag">活动</span></div>
+      </div>
+    </div></div>
+
+    <!-- 主标题 -->
+    <h3><span class="cap">B</span> 主标题（单选）</h3>
+    <p>AI 给出多条候选标题，<b>选一条</b>作为文案标题。</p>
+    <div class="mock"><div class="pane">
+      <h5>主标题 <span style="font-size:12px;color:var(--muted)">单选 · 从 AI 候选标题中选择一条</span></h5>
+      <div class="titleopt sel">带娃在杭州当了一天宋代人，比看几十场演出都值</div>
+      <div class="titleopt">杭州宋城新玩法！不换装会被抓去卖烧饼？？</div>
+      <div class="titleopt">亲子游避雷：千万别只去宋城看一场千古情</div>
+    </div></div>
+
+    <!-- 文案 -->
+    <h3><span class="cap">C</span> 文案正文</h3>
+    <p>AI 生成的小红书风格正文（emoji 分段）。需要修改时点右下角「<b>编辑文案</b>」直接改。</p>
+    <div class="mock"><div class="pane">
+      <div class="post">
+        <span class="em">🏮 市井逛逛，沉浸式当一天宋代人</span><br>
+        整个活动有七条线同时进行，国公爷出巡、宋韵风月、水浒劫法场…带娃体力有限，跟一条主线就够了。<br><br>
+        <span class="em">🍗 不换装反而触发了隐藏彩蛋</span><br>
+        如果没穿越铁律，会随机触发趣味惩戒——被"抓"去卖烧饼、打更…对孩子就像游戏里的随机任务。<br><br>
+        <span class="em">💡 一些只有去了才知道的事</span><br>
+        停车可停在之江文化中心再搭免费接驳车；平日记得提前查地铁接驳，省下找车位的精力。
+        <div style="text-align:right;margin-top:8px"><span style="color:var(--green-d);font-size:12.5px">✎ 编辑文案</span></div>
+      </div>
+    </div></div>
+
+    <!-- 封面 -->
+    <h3><span class="cap">D</span> 封面制作</h3>
+    <p>点开「封面」。选形态（<b>四宫格</b> / <b>单图</b>），再为一级大字「主标题」和二级中字「副标题」各选/改一句文字，点「<b>确定文字，开始制作</b>」合成封面。</p>
+    <div class="mock"><div class="pane">
+      <h5>封面 <span style="font-size:12px;color:var(--muted)">选定文字后合成封面</span></h5>
+      <div class="row"><span class="label">形态</span><span class="seg"><span class="on">四宫格</span><span>单图</span></span></div>
+      <div style="font-size:13px;color:var(--muted);margin:8px 0 4px">一级·大字 主标题</div>
+      <div class="chips"><span class="chip sel">娃在宋城玩到不肯走</span><span class="chip">我回大宋·亲子穿越攻略</span><span class="chip">带娃沉浸式逛宋城，太省心了</span></div>
+      <div style="font-size:13px;color:var(--muted);margin:12px 0 4px">二级·中字 副标题</div>
+      <div class="chips"><span class="chip sel">七条线怎么选？看这一篇就够了</span><span class="chip">不换装真的有隐藏互动，笑疯了</span></div>
+      <div style="margin-top:12px"><span class="btn primary">✓ 确定文字，开始制作</span></div>
+    </div></div>
+
+    <!-- 入库 -->
+    <h3><span class="cap">E</span> 确定入库</h3>
+    <div class="step"><div class="num">1</div><div class="body"><b>逐块确认</b><p>配图、主标题、文案、封面四块都满意后…</p></div></div>
+    <div class="step"><div class="num">2</div><div class="body"><b>点右下角「确定入库」</b><p>文案正式存入文库。底部还有「返回上一步」（回到配置改设置）和「保存配置」（存当前设置供下次复用）。</p></div></div>
+    <div class="note warn"><p>⚠️ 生成需要十几秒，按钮显示 <b>Loading…</b> 时请耐心等待，不要重复点击。完成后按钮会变成「<b>确定入库</b>」。</p></div>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ 我的配置 & 历史 ============ -->
+  <section id="myconfig">
+    <span class="seclabel">提效技巧</span>
+    <h2>我的配置与生成历史</h2>
+    <p class="lead">配置页右侧两个面板，能帮你少做重复劳动。</p>
+    <div class="grid2">
+      <div class="mini"><h4>我的配置</h4><p>把常用的「客群+选题+风格」组合点「保存配置」存起来。下次点「<b>带入</b>」一键套用，也可重命名 ✎ 或删除 🗑。顶部可搜索配置名称。</p></div>
+      <div class="mini"><h4>我的生成历史</h4><p>每次生成都会出现在这里。「<b>查看</b>」可回看那篇文案；标「待配图」的可点「<b>一键代图</b>」补图。顶部可搜索文案名称。</p></div>
+    </div>
+  </section>
+
+  <hr class="soft">
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq">
+    <span class="seclabel">答疑</span>
+    <h2>常见问题</h2>
+
+    <details class="faq"><summary>点了「生成文案」很久没反应？</summary><div class="a">生成需要十几秒，按钮显示 Loading 属正常。请勿重复点击；若超过 1 分钟仍无结果，刷新页面后在右侧「生成历史」查看是否已生成，或重试一次。</div></details>
+    <details class="faq"><summary>「例文」里是空的，选不了？</summary><div class="a">例文按客群关联。<b>先在「客群信息」选好客群</b>，写作风格的「例文」里才会出现该客群的对标范文（来自基础配置 → 对标例文管理）。</div></details>
+    <details class="faq"><summary>AI 提示词要不要自己写？</summary><div class="a">不用。选好客群和选题后会自动生成。只有进阶用户需要精调时，才点「编辑提示词」；改坏了点「重新加载提示词」即可恢复。</div></details>
+    <details class="faq"><summary>配图不满意怎么换？</summary><div class="a">每张配图下方有 ‹ › 箭头可切换同类图片，🗑 可移除；或点右上「推荐配图」重新推荐。所有图片来自基础配置 → 图片管理。</div></details>
+    <details class="faq"><summary>“我的文库”“分发台”点进去是空的？</summary><div class="a">这两个模块<b>功能开发中（建设中）</b>，当前版本尚未开放。日常请使用「基础配置」和「文案生成」。</div></details>
+    <details class="faq"><summary>想复用上次的设置？</summary><div class="a">在配置页点「保存配置」存为「我的配置」，下次点「带入」一键套用，再改其中一部分即可快速做出变体。</div></details>
+  </section>
+
+  <div class="note" style="margin:28px 0 10px">
+    <p><b>一句话速记：</b> 选客群 → 选选题 → 调风格 → 生成文案 → 挑配图/标题/封面 → 确定入库。熟练后一篇 3 分钟搞定。</p>
+  </div>
+
+  <hr class="soft">
+
+  <!-- ============ 意见反馈 ============ -->
+  <section id="feedback">
+    <span class="seclabel">反馈</span>
+    <h2>意见与建议</h2>
+    <p class="lead">用着不顺手、想加的功能、说明和实际对不上？欢迎反馈，我们会持续打磨。</p>
+    <div class="card" style="text-align:center">
+      <p style="margin:0 0 14px">点按钮、或手机扫码，填写反馈表（约 1 分钟）：</p>
+      <a class="fbbtn" href="https://v.wjx.cn/vm/mN816fL.aspx" target="_blank" rel="noopener">📝 我要提建议</a>
+      <div style="margin:18px 0 2px">
+        <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQgAAAEIAQMAAACZOPi8AAAABlBMVEUPHBb///+E7V/IAAABE0lEQVR42u2ZwQ7CMAxDLf7/n402Ejdjh933GkAaVU+W7TiZ/FTaN9g39Cur/7h+57M/eqo33VCDdiBwfOspp0Q8mh0ajOpTMB4lGBc2eDyCyDzl+ofjG3D/GP1lfLD9JQ4q/3WXs3h4xE2rw6hPsPyYummERM4fgWC1mZYQ0E89smlie6czoH+UVWRyac4w/TSccOmkzITqHzOT2mvSLVCIeSw9ZmiGy485xvnWZpB6qWTaSaSchLoPaldVZ1VnQcbM61M319DO5EdPcypeeEiJPN9qxfYoiLv/KK34sg0B78e01mRofqx9shPgFbZg8bjoJOf0/Xr6bFMF/H5Oa5iLhXD7S5ruiGXk/LHf7+8bt/oCKmQiyt43WrIAAAAASUVORK5CYII=" alt="问卷星反馈二维码" width="134" height="134" style="border:1px solid var(--line);border-radius:10px;padding:6px;background:#fff">
+        <div style="font-size:12.5px;color:var(--muted);margin-top:6px">微信 / 相机扫码填写</div>
+      </div>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--muted)">感谢你的每一条反馈，我们会持续打磨 🙌</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b>AI 文案生成 · 使用说明书</b><br>宋城景区智能管理系统 · 营销管理模块</div>
+    <div style="text-align:right">版本 1.0｜当前可用：基础配置 · 文案生成<br>我的文库 / 分发台 功能开发中</div>
+  </div>
+</footer>
+
+</body>
+</html>
